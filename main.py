@@ -1,5 +1,4 @@
 import os
-import time
 
 from PyPDF2 import PdfReader, PdfWriter, PdfMerger
 from reportlab.pdfgen import canvas

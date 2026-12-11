@@ -1,5 +1,8 @@
 /generated_tickets/*
 !/generated_tickets/.gitkeep
+/qr_data_csvs/*
+!/qr_data_csvs/.gitkeep
+!/qr_data_csvs/qr_csv_sample.csv
 /qrs/*
 !/qrs/.gitkeep
 /cet_printable_tickets.pdf

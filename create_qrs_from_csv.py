@@ -5,7 +5,7 @@ import qrcode
 from qrcode.constants import ERROR_CORRECT_L
 from PIL import Image
 
-CSV_PATH = "QRs.csv"
+CSV_FOLDER_PATH = "qr_data_csvs/"
 OUTPUT_FOLDER = "qrs"
 
 QR_SIZE = 660     # QR code itself, px
@@ -44,25 +44,31 @@ def empty_folder(folder):
             os.remove(path)
 
 
-def create_qr_pngs_from_csv(csv_path=CSV_PATH, output_folder=OUTPUT_FOLDER):
+def create_qr_pngs_from_csv(csv_folder_path=CSV_FOLDER_PATH, output_folder=OUTPUT_FOLDER):
     os.makedirs(output_folder, exist_ok=True)
     empty_folder(output_folder)
 
     count = 0
-    with open(csv_path, newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            name = row["name"].strip()
-            data = row["data"]
-            if not name or not data:
-                print(f"Skipping row with missing name/data: {row}")
-                continue
 
-            img = create_qr_image(data)
-            output_path = os.path.join(output_folder, f"{name}.png")
-            img.save(output_path)
-            count += 1
-            print(f"Created QR: {output_path}")
+    for file_name in os.listdir(csv_folder_path):
+        if not file_name.lower().endswith(".csv"):
+            continue
+
+        file_path = os.path.join(csv_folder_path,file_name)
+        with open(file_path, newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                name = row["name"].strip()
+                data = row["data"]
+                if not name or not data:
+                    print(f"Skipping row with missing name/data: {row}")
+                    continue
+
+                img = create_qr_image(data)
+                output_path = os.path.join(output_folder, f"{name}.png")
+                img.save(output_path)
+                count += 1
+                print(f"Created QR: {output_path}")
 
     print(f"Done! {count} QR(s) saved to '{output_folder}'.")
 
