@@ -36,6 +36,9 @@ def create_qr_image(data):
 
 def empty_folder(folder):
     for f in os.listdir(folder):
+        if f == ".gitkeep":
+            continue
+
         path = os.path.join(folder, f)
         if os.path.isfile(path):
             os.remove(path)

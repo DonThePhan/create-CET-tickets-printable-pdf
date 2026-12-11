@@ -45,6 +45,9 @@ QR_Y = CARD_HEIGHT - QR_SIZE - 1/6 * DPI # 10pt margin from top
 
 def empty_folder(folder):
     for f in os.listdir(folder):
+        if f == ".gitkeep":
+            continue
+
         path = os.path.join(folder, f)
         if os.path.isfile(path):
             os.remove(path)
